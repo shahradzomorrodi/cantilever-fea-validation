@@ -1,0 +1,97 @@
+# encoding: utf-8
+# 2025 R2
+SetScriptVersion(Version="25.2.172")
+template1 = GetTemplate(
+    TemplateName="Static Structural",
+    Solver="ANSYS")
+system1 = template1.CreateSystem()
+geometry1 = system1.GetContainer(ComponentName="Geometry")
+geometry1.Edit(IsDiscoveryGeometry=True)
+geometry1.Edit()
+geometry1.Exit()
+modelComponent1 = system1.GetComponent(Name="Model")
+modelComponent1.Refresh()
+model1 = system1.GetContainer(ComponentName="Model")
+model1.Edit()
+model1.Exit()
+geometry1.Edit()
+geometry1.Exit()
+modelComponent1.Update(AllDependencies=True)
+model1.Edit()
+model1.Exit()
+favorites1 = EngData.LoadFavoriteItems()
+EngData.EnableFilter(Enable=False)
+library1 = EngData.OpenLibrary(
+    Name="ANSYS GRANTA Materials Data for Simulation (Sample)",
+    Source="Granta_Design_Typical_Materials.xml")
+EngData.EnableFilter()
+engineeringData1 = system1.GetContainer(ComponentName="Engineering Data")
+matl1 = engineeringData1.CreateMaterial(Name="Aluminum 6061-T6")
+matlProp1 = matl1.CreateProperty(
+    Name="Density",
+    Qualifiers={"Definition": "", "Behavior": ""})
+matlProp1.SetData(
+    Index=-1,
+    Variables=["Density"],
+    Values=[["2700 [kg m^-3]"]])
+matlProp2 = matl1.CreateProperty(
+    Name="Elasticity",
+    Behavior="Isotropic",
+    Qualifiers={"Definition": "", "Behavior": "Isotropic"})
+matlProp2.SetData(
+    Index=-1,
+    Variables=["Poisson's Ratio"],
+    Values=[["0.33"]])
+matlProp2.SetData(
+    Variables=["Poisson's Ratio"],
+    Values=[["68900000000"]])
+matlProp2.SetData(
+    Variables=["Poisson's Ratio"],
+    Values=[["68900000000"]])
+matlProp2.SetData(
+    Variables=["Poisson's Ratio"],
+    Values=[["0.33"]])
+matlProp2.SetData(
+    Variables=["Young's Modulus"],
+    Values=[["68900000000 [Pa]"]])
+modelComponent1.Refresh()
+model1.Edit()
+model1.Exit()
+matl2 = engineeringData1.CreateMaterial(Name="Aluminum 6061-T6 Active")
+material1 = engineeringData1.GetMaterial(Name="Structural Steel")
+matlProp3 = material1.GetProperty(Name="Elasticity")
+matlProp3.SetData(
+    Variables=["Poisson's Ratio"],
+    Values=[["0.33"]])
+matlProp3.SetData(
+    Variables=["Poisson's Ratio"],
+    Values=[["68900000000"]])
+matlProp3.SetData(
+    Variables=["Poisson's Ratio"],
+    Values=[["68900000000"]])
+matlProp3.SetData(
+    Variables=["Poisson's Ratio"],
+    Values=[["0.33"]])
+matlProp3.SetData(
+    Variables=["Young's Modulus"],
+    Values=[["68900000000 [Pa]"]])
+matlProp4 = material1.GetProperty(Name="Density")
+matlProp4.SetData(
+    Variables=["Density"],
+    Values=[["2700 [kg m^-3]"]])
+matlProp5 = material1.GetProperty(Name="Compressive Yield Strength")
+matlProp5.SetData(
+    Variables=["Compressive Yield Strength"],
+    Values=[["276000000 [Pa]"]])
+matlProp5.SetData(
+    Variables=["Compressive Yield Strength"],
+    Values=[["276000000 [Pa]"]])
+matlProp5.SetData(
+    Variables=["Compressive Yield Strength"],
+    Values=[["276000000 [Pa]"]])
+modelComponent1.Update(AllDependencies=True)
+matl1.SetAsDefaultSolidForModel()
+matl2.Delete()
+modelComponent1.Update(AllDependencies=True)
+model1.Edit()
+Save(Overwrite=True)
